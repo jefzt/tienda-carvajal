@@ -1,0 +1,138 @@
+.page {
+
+  padding: 32px 40px;
+
+  &__header {
+
+    margin-bottom: 28px;
+
+  }
+
+  &__title {
+
+    font-size: 1.7rem;
+
+    font-weight: 700;
+
+    color: #eef0f4;
+
+    margin-bottom: 5px;
+
+  }
+
+  &__subtitle {
+
+    color: #8b93a7;
+
+  }
+
+}
+
+.loading,
+.empty {
+
+  padding: 40px;
+
+  color: #8b93a7;
+
+}
+
+.table-container {
+
+  overflow-x: auto;
+
+  border: 1px solid #2a3142;
+
+  border-radius: 14px;
+
+}
+
+table {
+
+  width: 100%;
+
+  border-collapse: collapse;
+
+  background: #171a21;
+
+}
+
+thead {
+
+  background: #1a1f2e;
+
+}
+
+th {
+
+  padding: 16px;
+
+  text-align: left;
+
+  color: #8b93a7;
+
+  font-size: .8rem;
+
+  text-transform: uppercase;
+
+  border-bottom: 1px solid #2a3142;
+
+}
+
+td {
+
+  padding: 16px;
+
+  border-bottom: 1px solid #232836;
+
+  color: #eef0f4;
+
+}
+
+tbody tr {
+
+  transition: .2s;
+
+  &:hover {
+
+    background: #1d2230;
+
+  }
+
+}
+
+.badge {
+
+  padding: 5px 12px;
+
+  border-radius: 20px;
+
+  font-size: .75rem;
+
+  font-weight: bold;
+
+}
+
+.badge--success {
+
+  background: rgba(76,222,155,.12);
+
+  color: #4cde9b;
+
+}
+
+.badge--danger {
+
+  background: rgba(255,80,80,.12);
+
+  color: #ff6666;
+
+}
+
+.badge--warning {
+
+  background: rgba(245,166,35,.12);
+
+  color: #f5a623;
+
+}

@@ -1,0 +1,244 @@
+<div class="page">
+
+    <div class="page__header">
+
+        <h1 class="page__title">
+
+            Lista de deseos
+
+        </h1>
+
+        <p class="page__subtitle">
+
+            Productos que deseas comprar.
+
+        </p>
+
+    </div>
+
+    <div
+        class="toast"
+        *ngIf="mensaje">
+
+        {{ mensaje }}
+
+    </div>
+
+    <div
+        class="loading"
+        *ngIf="cargando">
+
+        Cargando lista...
+
+    </div>
+
+    <div
+        class="empty"
+        *ngIf="!cargando && deseos.length===0">
+
+        No tienes productos agregados.
+
+    </div>
+
+    <div
+        class="wishlist-grid"
+        *ngIf="!cargando && deseos.length>0">
+
+        <div
+            class="wishlist-card"
+            *ngFor="let deseo of deseos"
+            [class.alerta]="deseo.sinDisponibilidad">
+
+            <div
+                class="wishlist-card__alert"
+                *ngIf="deseo.sinDisponibilidad">
+
+                ⚠ {{ deseo.alertaDisponibilidad }}
+
+            </div>
+
+            <div class="wishlist-card__top">
+
+                <div>
+
+                    <h3>
+
+                        {{ deseo.nombreProducto }}
+
+                    </h3>
+
+                    <span>
+
+                        {{ deseo.marca }}
+
+                    </span>
+
+                </div>
+
+                <div class="wishlist-card__price">
+
+                    $ {{ deseo.precio | number:'1.0-0' }}
+
+                </div>
+
+            </div>
+
+            <p class="wishlist-card__description">
+
+                {{ deseo.descripcion }}
+
+            </p>
+
+            <div class="wishlist-card__info">
+
+                <span>
+
+                    Deseadas:
+
+                    <strong>
+
+                        {{ deseo.unidades }}
+
+                    </strong>
+
+                </span>
+
+                <span>
+
+                    Stock:
+
+                    <strong>
+
+                        {{ deseo.cantidadDisponible }}
+
+                    </strong>
+
+                </span>
+
+            </div>
+
+            <div
+                class="wishlist-card__note"
+                *ngIf="deseo.nota">
+
+                📝 {{ deseo.nota }}
+
+            </div>
+
+            <div class="wishlist-card__date">
+
+                Agregado:
+
+                {{ deseo.fechaAgregado | date:'dd/MM/yyyy HH:mm' }}
+
+            </div>
+
+            <div class="wishlist-card__actions">
+
+                <button
+
+                    class="btn btn--secondary"
+
+                    (click)="abrirEditar(deseo)">
+
+                    Editar
+
+                </button>
+
+                <button
+
+                    class="btn btn--danger"
+
+                    (click)="eliminar(deseo.idDeseo)">
+
+                    Eliminar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div
+class="overlay"
+*ngIf="modalEditar"
+(click)="cerrarEditar()">
+
+<div
+class="modal"
+*ngIf="deseoSeleccionado"
+(click)="$event.stopPropagation()">
+
+<button
+
+class="modal__close"
+
+(click)="cerrarEditar()">
+
+×
+
+</button>
+
+<h2>
+
+Editar producto
+
+</h2>
+
+<p>
+
+{{ deseoSeleccionado.nombreProducto }}
+
+</p>
+
+<div class="form-group">
+
+<label>
+
+Cantidad
+
+</label>
+
+<input
+
+type="number"
+
+[(ngModel)]="unidadesEditar"
+
+min="1">
+
+</div>
+
+<div class="form-group">
+
+<label>
+
+Nota
+
+</label>
+
+<input
+
+type="text"
+
+[(ngModel)]="notaEditar">
+
+</div>
+
+<button
+
+class="btn btn--primary btn--full"
+
+(click)="guardarEdicion()">
+
+Guardar cambios
+
+</button>
+
+</div>
+
+</div>

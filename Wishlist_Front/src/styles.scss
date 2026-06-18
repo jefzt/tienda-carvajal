@@ -1,0 +1,54 @@
+*,
+*::before,
+*::after{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+html,
+body{
+
+    width:100%;
+
+    min-height:100%;
+
+}
+
+body{
+
+    font-family:'Segoe UI',sans-serif;
+
+    background:#0f1115;
+
+    color:#eef0f4;
+
+}
+
+button{
+
+    cursor:pointer;
+
+}
+
+input{
+
+    outline:none;
+
+}
+
+a{
+
+    text-decoration:none;
+
+}
+
+img{
+
+    max-width:100%;
+
+}

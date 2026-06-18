@@ -1,0 +1,136 @@
+.navbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 32px;
+
+    height:64px;
+
+    background:#1a1f2e;
+
+    border-bottom:1px solid #2a3142;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:100;
+
+    &__brand{
+
+        display:flex;
+
+        align-items:center;
+
+        gap:10px;
+
+    }
+
+    &__logo{
+
+        width:36px;
+
+        height:36px;
+
+        border-radius:8px;
+
+        background:#f5a623;
+
+        color:#1a1f2e;
+
+        display:flex;
+
+        justify-content:center;
+
+        align-items:center;
+
+        font-weight:bold;
+
+    }
+
+    &__name{
+
+        color:white;
+
+        font-size:1.1rem;
+
+        font-weight:700;
+
+    }
+
+    &__links{
+
+        list-style:none;
+
+        display:flex;
+
+        gap:10px;
+
+        a{
+
+            text-decoration:none;
+
+            color:#8b93a7;
+
+            padding:8px 16px;
+
+            border-radius:8px;
+
+            transition:.2s;
+
+            &:hover,
+            &.active{
+
+                background:#2a3142;
+
+                color:white;
+
+            }
+
+        }
+
+    }
+
+    &__user{
+
+        display:flex;
+
+        align-items:center;
+
+        gap:10px;
+
+    }
+
+    &__avatar{
+
+        width:35px;
+
+        height:35px;
+
+        border-radius:50%;
+
+        background:rgba(245,166,35,.15);
+
+        color:#f5a623;
+
+        display:flex;
+
+        justify-content:center;
+
+        align-items:center;
+
+        font-weight:bold;
+
+    }
+
+    &__username{
+
+        color:#8b93a7;
+
+    }
+
+}

@@ -1,0 +1,170 @@
+<div class="page">
+
+    <div class="page__header">
+
+        <h1 class="page__title">
+
+            Catálogo de productos
+
+        </h1>
+
+        <p class="page__subtitle">
+
+            Encuentra los productos que deseas comprar.
+
+        </p>
+
+    </div>
+
+    <div
+        class="toast"
+        *ngIf="mensaje">
+
+        {{ mensaje }}
+
+    </div>
+
+    <div
+        class="loading"
+        *ngIf="cargando">
+
+        Cargando productos...
+
+    </div>
+
+    <div
+        class="grid"
+        *ngIf="!cargando">
+
+        <div
+            class="product-card"
+            *ngFor="let producto of productos">
+
+            <div
+                class="product-card__badge"
+                [class.out]="!producto.disponible">
+
+                {{ producto.disponible ? producto.cantidadDisponible + ' disponibles' : 'Agotado' }}
+
+            </div>
+
+            <span class="product-card__category">
+
+                {{ producto.categoria }}
+
+            </span>
+
+            <h3 class="product-card__name">
+
+                {{ producto.nombre }}
+
+            </h3>
+
+            <span class="product-card__brand">
+
+                {{ producto.marca }}
+
+            </span>
+
+            <p class="product-card__description">
+
+                {{ producto.descripcion }}
+
+            </p>
+
+            <div class="product-card__footer">
+
+                <span class="product-card__price">
+
+                    $ {{ producto.precio | number:'1.0-0' }}
+
+                </span>
+
+            </div>
+
+            <button
+                class="btn btn--primary"
+                [disabled]="!producto.disponible"
+                (click)="abrirModal(producto)">
+
+                Agregar a deseos
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div
+    class="overlay"
+    *ngIf="modalAbierto"
+    (click)="cerrarModal()">
+
+    <div
+        class="modal"
+        *ngIf="productoSeleccionado"
+        (click)="$event.stopPropagation()">
+
+        <button
+            class="modal__close"
+            (click)="cerrarModal()">
+
+            ×
+
+        </button>
+
+        <h2>
+
+            Agregar a deseos
+
+        </h2>
+
+        <p>
+
+            {{ productoSeleccionado.nombre }}
+
+        </p>
+
+        <div class="form-group">
+
+            <label>
+
+                Cantidad
+
+            </label>
+
+            <input
+                type="number"
+                [(ngModel)]="unidades"
+                min="1"
+                [max]="productoSeleccionado.cantidadDisponible">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>
+
+                Nota
+
+            </label>
+
+            <input
+                type="text"
+                [(ngModel)]="nota">
+
+        </div>
+
+        <button
+            class="btn btn--primary btn--full"
+            (click)="agregarADeseos()">
+
+            Agregar
+
+        </button>
+
+    </div>
+
+</div>

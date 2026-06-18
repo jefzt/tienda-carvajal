@@ -1,0 +1,128 @@
+<div class="page">
+
+    <div class="page__header">
+
+        <h1 class="page__title">
+
+            Historial de movimientos
+
+        </h1>
+
+        <p class="page__subtitle">
+
+            Registro de todas las acciones realizadas.
+
+        </p>
+
+    </div>
+
+    <div
+        class="loading"
+        *ngIf="cargando">
+
+        Cargando historial...
+
+    </div>
+
+    <div
+        class="empty"
+        *ngIf="!cargando && movimientos.length===0">
+
+        No existen movimientos registrados.
+
+    </div>
+
+    <div
+        class="table-container"
+        *ngIf="!cargando && movimientos.length>0">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Producto</th>
+
+                    <th>Marca</th>
+
+                    <th>Movimiento</th>
+
+                    <th>Unidades</th>
+
+                    <th>Nota</th>
+
+                    <th>Fecha</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr
+                    *ngFor="let movimiento of movimientos">
+
+                    <td>
+
+                        {{movimiento.idMovimiento}}
+
+                    </td>
+
+                    <td>
+
+                        <strong>
+
+                            {{movimiento.nombreProducto}}
+
+                        </strong>
+
+                    </td>
+
+                    <td>
+
+                        {{movimiento.marca}}
+
+                    </td>
+
+                    <td>
+
+                        <span
+                            class="badge"
+                            [ngClass]="obtenerClase(movimiento.tipoMovimiento)">
+
+                            {{movimiento.tipoMovimiento}}
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        {{movimiento.unidades}}
+
+                    </td>
+
+                    <td>
+
+                        {{movimiento.nota || 'Sin nota'}}
+
+                    </td>
+
+                    <td>
+
+                        {{movimiento.fechaMovimiento | date:'dd/MM/yyyy HH:mm'}}
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
